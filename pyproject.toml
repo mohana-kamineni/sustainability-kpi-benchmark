@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "sustainability-kpi-benchmark"
 version = "1.0.0"
 description = "Benchmarking LLM-Based Sustainability KPI Extraction from Industrial Reports"
-authors = [{ name = "Mohan" }]
+authors = [{ name = "Mohana Kamineni" }]
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

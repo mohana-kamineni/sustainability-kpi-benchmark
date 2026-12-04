@@ -1,0 +1,650 @@
+{
+  "metadata": {
+    "title": "Retrospective Semantic Error Diagnostics for Sustainability KPI Benchmark",
+    "status": "retrospective_diagnostic_annotation",
+    "scope": "Manual semantic classification of all 63 non-value-correct observations across the initial run (evaluation_results.json) and all 54 remaining non-value-correct observations in the recovered run (evaluation_results_recovered.json). Gold labels and experimental predictions remain frozen.",
+    "categories": {
+      "base_year_confusion": "Extracted the company's reported historical baseline figure (e.g. 2019 or 2021) instead of FY2025.",
+      "prior_year_confusion": "Extracted the prior reporting year figure (e.g. 2024 or 2023) instead of FY2025.",
+      "metric_definition_or_scope_mismatch": "Extracted a related but non-target KPI scope/denominator (e.g. purchased fossil-free electricity 98% or on-site renewable share 55% instead of total renewable energy share).",
+      "metric_subtype_mixup": "Extracted an adjacent safety sub-metric (e.g. LTIFR 0.9 instead of TRIFR 2.3).",
+      "regex_index_or_footnote_mismatch": "Rule-based regex matched an unrelated section index, scope number, footnote superscript, target year, or period length.",
+      "abstention_on_disclosed_value": "Model returned null despite explicit KPI disclosure in the report text.",
+      "abstention_on_derived_value": "Model returned null because the benchmark reference value (Alleima 17.7%) is calculated from disclosed MWh totals rather than printed directly.",
+      "rule_based_missed_pattern": "Rule-based baseline failed to match any candidate pattern and returned null.",
+      "api_quota_or_empty_completion": "Technical failure (JSON parse failure on empty completion due to Groq TPD/token-headroom exhaustion)."
+    }
+  },
+  "diagnostics": [
+    {
+      "configuration": "Method_A_RuleBased",
+      "observation_id": "sandvik_2025_scope_1_ghg_emissions",
+      "recovered_to_correct": false,
+      "outcome_type": "abstention",
+      "diagnostic_category": "rule_based_missed_pattern",
+      "actual_source_meaning": null,
+      "evidence_reference": "sandvik_annual_report_2025.pdf, idx 71 (p. 71): multi-line table separates label from 78,326.",
+      "notes": "Regex requires same-line or contiguous number after Scope 1 header."
+    },
+    {
+      "configuration": "Method_A_RuleBased",
+      "observation_id": "sandvik_2025_scope_2_ghg_emissions",
+      "recovered_to_correct": false,
+      "outcome_type": "abstention",
+      "diagnostic_category": "rule_based_missed_pattern",
+      "actual_source_meaning": null,
+      "evidence_reference": "sandvik_annual_report_2025.pdf, idx 71 (p. 71): multi-line table separates label from 84,232.",
+      "notes": "Regex failed to cross line breaks in ESRS E1-6 table."
+    },
+    {
+      "configuration": "Method_A_RuleBased",
+      "observation_id": "sandvik_2025_scope_3_ghg_emissions",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "regex_index_or_footnote_mismatch",
+      "actual_source_meaning": "Standard/section identifier digit '1' from 'E1-6' / 'S1-16' in sustainability table of contents.",
+      "evidence_reference": "sandvik_annual_report_2025.pdf, idx 52 (p. 52): 'E1-6 scope 3, S1-16 pay gap'.",
+      "notes": "Falsely marked evidence_status='ambiguous' via occurrence of '1' on idx 52."
+    },
+    {
+      "configuration": "Method_A_RuleBased",
+      "observation_id": "sandvik_2025_total_energy_consumption",
+      "recovered_to_correct": false,
+      "outcome_type": "abstention",
+      "diagnostic_category": "rule_based_missed_pattern",
+      "actual_source_meaning": null,
+      "evidence_reference": "sandvik_annual_report_2025.pdf, idx 70 (p. 70): label 'Total energy consumption' precedes value on next line.",
+      "notes": "Multi-line table layout breaks single-line regex."
+    },
+    {
+      "configuration": "Method_A_RuleBased",
+      "observation_id": "sandvik_2025_renewable_electricity_share",
+      "recovered_to_correct": false,
+      "outcome_type": "abstention",
+      "diagnostic_category": "rule_based_missed_pattern",
+      "actual_source_meaning": null,
+      "evidence_reference": "sandvik_annual_report_2025.pdf, idx 70 (p. 70): 'Share of renewable sources in total energy consumption, %' precedes 14.9 on next line without trailing %.",
+      "notes": "Regex required trailing % symbol after numeric value."
+    },
+    {
+      "configuration": "Method_A_RuleBased",
+      "observation_id": "sandvik_2025_occupational_safety_metric",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "regex_index_or_footnote_mismatch",
+      "actual_source_meaning": "Footnote superscript '4)' in 'Total Recordable Injury Frequency Rate (TRIFR)4)'.",
+      "evidence_reference": "sandvik_annual_report_2025.pdf, idx 3 (p. 3): KPI overview table.",
+      "notes": "Falsely marked evidence_status='ambiguous'."
+    },
+    {
+      "configuration": "Method_A_RuleBased",
+      "observation_id": "epiroc_2025_scope_1_ghg_emissions",
+      "recovered_to_correct": false,
+      "outcome_type": "abstention",
+      "diagnostic_category": "rule_based_missed_pattern",
+      "actual_source_meaning": null,
+      "evidence_reference": "epiroc_annual_and_sustainability_report_2025.pdf, idx 105 (p. 105): unit 'ktCO2e' lacks 'ton'/'tco2' keyword or line structure mismatch.",
+      "notes": "Table layout and unit phrasing missed by baseline regex."
+    },
+    {
+      "configuration": "Method_A_RuleBased",
+      "observation_id": "epiroc_2025_scope_2_ghg_emissions",
+      "recovered_to_correct": false,
+      "outcome_type": "abstention",
+      "diagnostic_category": "rule_based_missed_pattern",
+      "actual_source_meaning": null,
+      "evidence_reference": "epiroc_annual_and_sustainability_report_2025.pdf, idx 105 (p. 105): 'Gross Scope 2 GHG emissions (Market-based)'.",
+      "notes": "Parenthetical qualifier and line breaks prevented regex match."
+    },
+    {
+      "configuration": "Method_A_RuleBased",
+      "observation_id": "epiroc_2025_scope_3_ghg_emissions",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "regex_index_or_footnote_mismatch",
+      "actual_source_meaning": "Biogenic Scope 1 value or category index '1' on methodology page.",
+      "evidence_reference": "epiroc_annual_and_sustainability_report_2025.pdf, idx 107 (p. 107): '(Scope 1) 2 1' / 'scope 3 category 1'.",
+      "notes": "Falsely marked evidence_status='ambiguous'."
+    },
+    {
+      "configuration": "Method_A_RuleBased",
+      "observation_id": "epiroc_2025_total_energy_consumption",
+      "recovered_to_correct": false,
+      "outcome_type": "abstention",
+      "diagnostic_category": "rule_based_missed_pattern",
+      "actual_source_meaning": null,
+      "evidence_reference": "epiroc_annual_and_sustainability_report_2025.pdf, idx 105 (p. 104): 'Total energy consumption (A+B+C)' on separate line from '319'.",
+      "notes": "Multi-line table layout breaks regex."
+    },
+    {
+      "configuration": "Method_A_RuleBased",
+      "observation_id": "epiroc_2025_renewable_electricity_share",
+      "recovered_to_correct": false,
+      "outcome_type": "abstention",
+      "diagnostic_category": "rule_based_missed_pattern",
+      "actual_source_meaning": null,
+      "evidence_reference": "epiroc_annual_and_sustainability_report_2025.pdf, idx 105 (p. 104): '36' printed without trailing '%'.",
+      "notes": "Regex required explicit '%' immediately following number."
+    },
+    {
+      "configuration": "Method_A_RuleBased",
+      "observation_id": "alleima_2025_scope_1_ghg_emissions",
+      "recovered_to_correct": false,
+      "outcome_type": "abstention",
+      "diagnostic_category": "rule_based_missed_pattern",
+      "actual_source_meaning": null,
+      "evidence_reference": "alleima_annual_report_2025.pdf, idx 110 (p. 109): 'Scope 1' / 'Total' on separate lines.",
+      "notes": "Multi-line E1-6 table missed by baseline regex."
+    },
+    {
+      "configuration": "Method_A_RuleBased",
+      "observation_id": "alleima_2025_scope_2_ghg_emissions",
+      "recovered_to_correct": false,
+      "outcome_type": "abstention",
+      "diagnostic_category": "rule_based_missed_pattern",
+      "actual_source_meaning": null,
+      "evidence_reference": "alleima_annual_report_2025.pdf, idx 110 (p. 109): 'Scope 2' / 'Total (market-based)' on separate lines.",
+      "notes": "Multi-line E1-6 table missed by baseline regex."
+    },
+    {
+      "configuration": "Method_A_RuleBased",
+      "observation_id": "alleima_2025_scope_3_ghg_emissions",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "regex_index_or_footnote_mismatch",
+      "actual_source_meaning": "Scope identifier '2' in 'Scope 1 and 2 emissions' following 'Actions Scope 3' heading.",
+      "evidence_reference": "alleima_annual_report_2025.pdf, idx 109 (p. 108): 'By 2030, Scope 1 and 2...'.",
+      "notes": "Falsely marked evidence_status='ambiguous' and page_correct=True via ±1 window."
+    },
+    {
+      "configuration": "Method_A_RuleBased",
+      "observation_id": "alleima_2025_total_energy_consumption",
+      "recovered_to_correct": false,
+      "outcome_type": "abstention",
+      "diagnostic_category": "rule_based_missed_pattern",
+      "actual_source_meaning": null,
+      "evidence_reference": "alleima_annual_report_2025.pdf, idx 109 (p. 108): 'Total energy consumption' followed by newline before 1,016,096.",
+      "notes": "Newline break between label and value."
+    },
+    {
+      "configuration": "Method_A_RuleBased",
+      "observation_id": "alleima_2025_renewable_electricity_share",
+      "recovered_to_correct": false,
+      "outcome_type": "abstention",
+      "diagnostic_category": "abstention_on_derived_value",
+      "actual_source_meaning": null,
+      "evidence_reference": "alleima_annual_report_2025.pdf, idx 109 (p. 108): percentage not printed; raw MWh values 180,224 and 1,016,096 disclosed.",
+      "notes": "Cannot derive unprinted percentage via regex."
+    },
+    {
+      "configuration": "Method_A_RuleBased",
+      "observation_id": "alleima_2025_occupational_safety_metric",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "regex_index_or_footnote_mismatch",
+      "actual_source_meaning": "Period duration '12' from 'rolling 12-month period' before 'was 5.1'.",
+      "evidence_reference": "alleima_annual_report_2025.pdf, idx 7 (p. 6): 'The TRIFR for the rolling 12-month period was 5.1'.",
+      "notes": "Falsely marked evidence_status='supported' because '12' appears in the sentence."
+    },
+    {
+      "configuration": "Method_A_RuleBased",
+      "observation_id": "boliden_2025_scope_1_ghg_emissions",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "regex_index_or_footnote_mismatch",
+      "actual_source_meaning": "Subscript '2' in 't CO2e' or 'Scope 2' on E1-6 page.",
+      "evidence_reference": "boliden_annual_and_sustainability_report_2025.pdf, idx 80 (p. 79).",
+      "notes": "Falsely marked evidence_status='ambiguous' and page_correct=True."
+    },
+    {
+      "configuration": "Method_A_RuleBased",
+      "observation_id": "boliden_2025_scope_2_ghg_emissions",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "regex_index_or_footnote_mismatch",
+      "actual_source_meaning": "Scope identifier '2' in 't CO2e' / 'Scope 1-2' on E1-6 page.",
+      "evidence_reference": "boliden_annual_and_sustainability_report_2025.pdf, idx 80 (p. 79).",
+      "notes": "Falsely marked evidence_status='ambiguous' and page_correct=True."
+    },
+    {
+      "configuration": "Method_A_RuleBased",
+      "observation_id": "boliden_2025_scope_3_ghg_emissions",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "regex_index_or_footnote_mismatch",
+      "actual_source_meaning": "First 3 digits '203' truncated from target year '2030' in 'Scope 3 Target 2030'.",
+      "evidence_reference": "boliden_annual_and_sustainability_report_2025.pdf, idx 7 (p. 6): strategic target summary.",
+      "notes": "Truncated match due to \\d{1,3} regex branch; evidence_status='not_found'."
+    },
+    {
+      "configuration": "Method_A_RuleBased",
+      "observation_id": "boliden_2025_total_energy_consumption",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "regex_index_or_footnote_mismatch",
+      "actual_source_meaning": "Scope/footnote digit '1' on E1-5 page.",
+      "evidence_reference": "boliden_annual_and_sustainability_report_2025.pdf, idx 79 (p. 78).",
+      "notes": "Falsely marked evidence_status='ambiguous' and page_correct=True."
+    },
+    {
+      "configuration": "Method_A_RuleBased",
+      "observation_id": "boliden_2025_renewable_electricity_share",
+      "recovered_to_correct": false,
+      "outcome_type": "abstention",
+      "diagnostic_category": "rule_based_missed_pattern",
+      "actual_source_meaning": null,
+      "evidence_reference": "boliden_annual_and_sustainability_report_2025.pdf, idx 79 (p. 78): 'Share of renewable sources in total energy consumption (%)1) 19'.",
+      "notes": "Value 19 lacks trailing '%' and has footnote '1)'."
+    },
+    {
+      "configuration": "Method_A_RuleBased",
+      "observation_id": "boliden_2025_occupational_safety_metric",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "regex_index_or_footnote_mismatch",
+      "actual_source_meaning": "Incentive program year '2023' from 'LTIP 2023/2026' after 'Lost Time Injury Frequency'.",
+      "evidence_reference": "boliden_annual_and_sustainability_report_2025.pdf, idx 56 (p. 55): Governance section.",
+      "notes": "Falsely marked evidence_status='supported' because '2023' appears in snippet."
+    },
+    {
+      "configuration": "Method_B_Direct_openai_gpt-oss-20b",
+      "observation_id": "sandvik_2025_scope_2_ghg_emissions",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "prior_year_confusion",
+      "actual_source_meaning": "2024 market-based Scope 2 GHG emissions (80,938 ton CO2eq) instead of 2025 (84,232).",
+      "evidence_reference": "sandvik_annual_report_2025.pdf, idx 71 (p. 71): 'Gross market-based scope 2 GHG emissions 158,450 | 80,938 | 84,232'.",
+      "notes": "Falsely marked evidence_status='supported' and page_correct=True."
+    },
+    {
+      "configuration": "Method_B_Direct_openai_gpt-oss-20b",
+      "observation_id": "epiroc_2025_scope_1_ghg_emissions",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "prior_year_confusion",
+      "actual_source_meaning": "2024 Gross Scope 1 GHG emissions (33 ktCO2e) instead of 2025 (32).",
+      "evidence_reference": "epiroc_annual_and_sustainability_report_2025.pdf, idx 105 (p. 105): 'Gross Scope 1 GHG emissions: Base 2019=41 | 2025=32 | 2024=33'.",
+      "notes": "Falsely marked evidence_status='supported' and page_correct=True."
+    },
+    {
+      "configuration": "Method_B_Direct_openai_gpt-oss-20b",
+      "observation_id": "epiroc_2025_scope_3_ghg_emissions",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "base_year_confusion",
+      "actual_source_meaning": "2019 base-year Scope 3 GHG emissions (8,312 ktCO2e) instead of 2025 (7,971).",
+      "evidence_reference": "epiroc_annual_and_sustainability_report_2025.pdf, idx 105 (p. 105): 'Gross Scope 3 GHG emissions: Base 2019=8 312 | 2025=7 971 | 2024=8 262'.",
+      "notes": "Falsely marked evidence_status='supported' and page_correct=True."
+    },
+    {
+      "configuration": "Method_B_Direct_openai_gpt-oss-20b",
+      "observation_id": "epiroc_2025_renewable_electricity_share",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "metric_definition_or_scope_mismatch",
+      "actual_source_meaning": "On-site renewable share incl. renewable of mix (55%) instead of total energy mix share (36%).",
+      "evidence_reference": "epiroc_annual_and_sustainability_report_2025.pdf, idx 105 (p. 104): 'Share of renewable sources incl. renewable of mix in total energy consumption (on-site) (%): 55'.",
+      "notes": "Evidence checker falsely matched unrelated '55' (2025 operational emissions target ktCO2e) on idx 103."
+    },
+    {
+      "configuration": "Method_B_Direct_openai_gpt-oss-20b",
+      "observation_id": "alleima_2025_renewable_electricity_share",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "metric_definition_or_scope_mismatch",
+      "actual_source_meaning": "Share of purchased electricity from fossil-free sources (98%, includes nuclear) instead of total renewable energy share (17.7% derived).",
+      "evidence_reference": "alleima_annual_report_2025.pdf, idx 110 (p. 109): '632 GWh of fossil-free electricity, corresponding to 98% of the total electricity purchased'.",
+      "notes": "Evidence checker marked 'supported' via spurious match to 'see page 98' on idx 108."
+    },
+    {
+      "configuration": "Method_B_Direct_openai_gpt-oss-20b",
+      "observation_id": "boliden_2025_scope_1_ghg_emissions",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "base_year_confusion",
+      "actual_source_meaning": "2021 base-year Scope 1 GHG emissions (649,087 t CO2e) instead of 2025 (685,577).",
+      "evidence_reference": "boliden_annual_and_sustainability_report_2025.pdf, idx 80 (p. 79): 'Base year 2021: 649,087 | 2024: 685,802 | 2025: 685,577'.",
+      "notes": "Falsely marked evidence_status='supported' and page_correct=True."
+    },
+    {
+      "configuration": "Method_B_Direct_openai_gpt-oss-20b",
+      "observation_id": "boliden_2025_scope_2_ghg_emissions",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "base_year_confusion",
+      "actual_source_meaning": "2021 base-year market-based Scope 2 GHG emissions (824,756 t CO2e) instead of 2025 (1,853,894).",
+      "evidence_reference": "boliden_annual_and_sustainability_report_2025.pdf, idx 80 (p. 79): 'Base year 2021: 824,756 | 2024: 1,428,681 | 2025: 1,853,894'.",
+      "notes": "Falsely marked evidence_status='supported' and page_correct=True."
+    },
+    {
+      "configuration": "Method_B_Direct_openai_gpt-oss-20b",
+      "observation_id": "boliden_2025_scope_3_ghg_emissions",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "base_year_confusion",
+      "actual_source_meaning": "2021 base-year Scope 3 GHG emissions (3,457,540 t CO2e) instead of 2025 (3,991,903).",
+      "evidence_reference": "boliden_annual_and_sustainability_report_2025.pdf, idx 80 (p. 79): 'Base year 2021: 3,457,540 | 2024: 3,844,298 | 2025: 3,991,903'.",
+      "notes": "Falsely marked evidence_status='supported' and page_correct=True."
+    },
+    {
+      "configuration": "Method_B_Direct_openai_gpt-oss-120b",
+      "observation_id": "sandvik_2025_renewable_electricity_share",
+      "recovered_to_correct": false,
+      "outcome_type": "abstention",
+      "diagnostic_category": "abstention_on_disclosed_value",
+      "actual_source_meaning": null,
+      "evidence_reference": "sandvik_annual_report_2025.pdf, idx 70 (p. 70): 'Share of renewable sources in total energy consumption, %: 14.9' explicitly printed.",
+      "notes": "Model returned null despite having idx 70 in its 3-page window."
+    },
+    {
+      "configuration": "Method_B_Direct_openai_gpt-oss-120b",
+      "observation_id": "epiroc_2025_scope_1_ghg_emissions",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "base_year_confusion",
+      "actual_source_meaning": "2019 base-year Scope 1 GHG emissions (41 ktCO2e) instead of 2025 (32).",
+      "evidence_reference": "epiroc_annual_and_sustainability_report_2025.pdf, idx 105 (p. 105): 'Gross Scope 1 GHG emissions: Base 2019=41 | 2025=32 | 2024=33'.",
+      "notes": "Falsely marked evidence_status='ambiguous' and page_correct=True."
+    },
+    {
+      "configuration": "Method_B_Direct_openai_gpt-oss-120b",
+      "observation_id": "epiroc_2025_renewable_electricity_share",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "metric_definition_or_scope_mismatch",
+      "actual_source_meaning": "On-site renewable share incl. renewable of mix (55%) instead of total energy mix share (36%).",
+      "evidence_reference": "epiroc_annual_and_sustainability_report_2025.pdf, idx 105 (p. 104).",
+      "notes": "Evidence checker matched unrelated target number '55' on idx 103 and marked 'supported'."
+    },
+    {
+      "configuration": "Method_B_Direct_openai_gpt-oss-120b",
+      "observation_id": "alleima_2025_renewable_electricity_share",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "metric_definition_or_scope_mismatch",
+      "actual_source_meaning": "Share of purchased electricity from fossil-free sources (98%, includes nuclear) instead of total renewable energy share (17.7% derived).",
+      "evidence_reference": "alleima_annual_report_2025.pdf, idx 110 (p. 109): '98% of the total electricity purchased'.",
+      "notes": "Evidence checker matched unrelated 'GHG intensity of 98 kg' on idx 106/107 after ±1 + Alleima +1 offset."
+    },
+    {
+      "configuration": "Method_B_Direct_openai_gpt-oss-120b",
+      "observation_id": "boliden_2025_scope_1_ghg_emissions",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "base_year_confusion",
+      "actual_source_meaning": "2021 base-year Scope 1 GHG emissions (649,087 t CO2e) instead of 2025 (685,577).",
+      "evidence_reference": "boliden_annual_and_sustainability_report_2025.pdf, idx 80 (p. 79).",
+      "notes": "Falsely marked evidence_status='supported' and page_correct=True."
+    },
+    {
+      "configuration": "Method_B_Direct_openai_gpt-oss-120b",
+      "observation_id": "boliden_2025_scope_2_ghg_emissions",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "base_year_confusion",
+      "actual_source_meaning": "2021 base-year market-based Scope 2 GHG emissions (824,756 t CO2e) instead of 2025 (1,853,894).",
+      "evidence_reference": "boliden_annual_and_sustainability_report_2025.pdf, idx 80 (p. 79).",
+      "notes": "Falsely marked evidence_status='supported' and page_correct=True."
+    },
+    {
+      "configuration": "Method_C_RAG_openai_gpt-oss-20b",
+      "observation_id": "sandvik_2025_occupational_safety_metric",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "prior_year_confusion",
+      "actual_source_meaning": "2023 TRIFR (3.2) instead of 2025 TRIFR (2.3) in ESRS S1-14 multi-year table.",
+      "evidence_reference": "sandvik_annual_report_2025.pdf, idx 90 (p. 89): 'TRIFR: 2023=3.2 | 2024=3.0 | 2025=2.3'.",
+      "notes": "Falsely marked evidence_status='supported'; page_correct=False because gold annotated idx 88 (narrative) while table is idx 90."
+    },
+    {
+      "configuration": "Method_C_RAG_openai_gpt-oss-20b",
+      "observation_id": "epiroc_2025_scope_1_ghg_emissions",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "base_year_confusion",
+      "actual_source_meaning": "2019 base-year Scope 1 GHG emissions (41 ktCO2e) instead of 2025 (32).",
+      "evidence_reference": "epiroc_annual_and_sustainability_report_2025.pdf, idx 105 (p. 105).",
+      "notes": "Falsely marked evidence_status='ambiguous' and page_correct=True."
+    },
+    {
+      "configuration": "Method_C_RAG_openai_gpt-oss-20b",
+      "observation_id": "epiroc_2025_scope_2_ghg_emissions",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "base_year_confusion",
+      "actual_source_meaning": "2019 base-year market-based Scope 2 GHG emissions (56 ktCO2e) instead of 2025 (23).",
+      "evidence_reference": "epiroc_annual_and_sustainability_report_2025.pdf, idx 105 (p. 105).",
+      "notes": "Evidence checker matched 'natural gas 56' on idx 105 and marked 'ambiguous'."
+    },
+    {
+      "configuration": "Method_C_RAG_openai_gpt-oss-20b",
+      "observation_id": "epiroc_2025_scope_3_ghg_emissions",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "prior_year_confusion",
+      "actual_source_meaning": "2024 Scope 3 GHG emissions (8,262 ktCO2e) instead of 2025 (7,971).",
+      "evidence_reference": "epiroc_annual_and_sustainability_report_2025.pdf, idx 105 (p. 105): 'Base 2019=8 312 | 2025=7 971 | 2024=8 262'.",
+      "notes": "Falsely marked evidence_status='supported' and page_correct=True."
+    },
+    {
+      "configuration": "Method_C_RAG_openai_gpt-oss-20b",
+      "observation_id": "epiroc_2025_renewable_electricity_share",
+      "recovered_to_correct": false,
+      "outcome_type": "abstention",
+      "diagnostic_category": "abstention_on_disclosed_value",
+      "actual_source_meaning": null,
+      "evidence_reference": "epiroc_annual_and_sustainability_report_2025.pdf, idx 105 (p. 104): 'Share of renewable sources in total energy consumption (%): 36' retrieved and cited at idx 105.",
+      "notes": "Correct page retrieved, yet model returned null."
+    },
+    {
+      "configuration": "Method_C_RAG_openai_gpt-oss-20b",
+      "observation_id": "alleima_2025_renewable_electricity_share",
+      "recovered_to_correct": false,
+      "outcome_type": "abstention",
+      "diagnostic_category": "abstention_on_derived_value",
+      "actual_source_meaning": null,
+      "evidence_reference": "alleima_annual_report_2025.pdf, idx 109 (p. 108): 17.7% not printed; model cited idx 126 (fallback top retrieved chunk).",
+      "notes": "Correct abstention under Rule 1 (not printed)."
+    },
+    {
+      "configuration": "Method_C_RAG_openai_gpt-oss-20b",
+      "observation_id": "alleima_2025_sbti_target_status",
+      "recovered_to_correct": true,
+      "outcome_type": "technical_failure",
+      "diagnostic_category": "api_quota_or_empty_completion",
+      "actual_source_meaning": null,
+      "evidence_reference": "Initial run failed with JSON parse failure (empty completion); recovered to 'validated' (idx 8) in rerun_15_results.json.",
+      "notes": "Recovered in evaluation_results_recovered.json."
+    },
+    {
+      "configuration": "Method_C_RAG_openai_gpt-oss-20b",
+      "observation_id": "alleima_2025_occupational_safety_metric",
+      "recovered_to_correct": true,
+      "outcome_type": "technical_failure",
+      "diagnostic_category": "api_quota_or_empty_completion",
+      "actual_source_meaning": null,
+      "evidence_reference": "Initial run failed with JSON parse failure (empty completion); recovered to 5.1 (idx 14) in rerun_15_results.json.",
+      "notes": "Recovered in evaluation_results_recovered.json."
+    },
+    {
+      "configuration": "Method_C_RAG_openai_gpt-oss-20b",
+      "observation_id": "boliden_2025_scope_1_ghg_emissions",
+      "recovered_to_correct": true,
+      "outcome_type": "technical_failure",
+      "diagnostic_category": "api_quota_or_empty_completion",
+      "actual_source_meaning": null,
+      "evidence_reference": "Initial run failed with JSON parse failure (empty completion); recovered to 685,577 (idx 80) in rerun_15_results.json.",
+      "notes": "Recovered in evaluation_results_recovered.json."
+    },
+    {
+      "configuration": "Method_C_RAG_openai_gpt-oss-20b",
+      "observation_id": "boliden_2025_scope_2_ghg_emissions",
+      "recovered_to_correct": true,
+      "outcome_type": "technical_failure",
+      "diagnostic_category": "api_quota_or_empty_completion",
+      "actual_source_meaning": null,
+      "evidence_reference": "Initial run failed with JSON parse failure (empty completion); recovered to 1,853,894 (idx 80) in rerun_15_results.json.",
+      "notes": "Recovered in evaluation_results_recovered.json."
+    },
+    {
+      "configuration": "Method_C_RAG_openai_gpt-oss-20b",
+      "observation_id": "boliden_2025_scope_3_ghg_emissions",
+      "recovered_to_correct": true,
+      "outcome_type": "technical_failure",
+      "diagnostic_category": "api_quota_or_empty_completion",
+      "actual_source_meaning": null,
+      "evidence_reference": "Initial run failed with JSON parse failure (empty completion); recovered to 3,991,903 (idx 80) in rerun_15_results.json.",
+      "notes": "Recovered in evaluation_results_recovered.json."
+    },
+    {
+      "configuration": "Method_C_RAG_openai_gpt-oss-20b",
+      "observation_id": "boliden_2025_total_energy_consumption",
+      "recovered_to_correct": false,
+      "outcome_type": "technical_failure",
+      "diagnostic_category": "api_quota_or_empty_completion",
+      "actual_source_meaning": null,
+      "evidence_reference": "Unrecovered empty completion (JSON parse failure) in both evaluation_results.json and evaluation_results_recovered.json.",
+      "notes": "Remains unrecovered after TPD quota limit."
+    },
+    {
+      "configuration": "Method_C_RAG_openai_gpt-oss-20b",
+      "observation_id": "boliden_2025_renewable_electricity_share",
+      "recovered_to_correct": false,
+      "outcome_type": "technical_failure",
+      "diagnostic_category": "api_quota_or_empty_completion",
+      "actual_source_meaning": null,
+      "evidence_reference": "Unrecovered empty completion (JSON parse failure) in both evaluation_results.json and evaluation_results_recovered.json.",
+      "notes": "Remains unrecovered after TPD quota limit."
+    },
+    {
+      "configuration": "Method_C_RAG_openai_gpt-oss-20b",
+      "observation_id": "boliden_2025_net_zero_target_year",
+      "recovered_to_correct": false,
+      "outcome_type": "technical_failure",
+      "diagnostic_category": "api_quota_or_empty_completion",
+      "actual_source_meaning": null,
+      "evidence_reference": "Unrecovered empty completion (JSON parse failure) in both evaluation_results.json and evaluation_results_recovered.json.",
+      "notes": "Remains unrecovered after TPD quota limit."
+    },
+    {
+      "configuration": "Method_C_RAG_openai_gpt-oss-20b",
+      "observation_id": "boliden_2025_sbti_target_status",
+      "recovered_to_correct": false,
+      "outcome_type": "technical_failure",
+      "diagnostic_category": "api_quota_or_empty_completion",
+      "actual_source_meaning": null,
+      "evidence_reference": "Unrecovered empty completion (JSON parse failure) in both evaluation_results.json and evaluation_results_recovered.json.",
+      "notes": "Remains unrecovered after TPD quota limit."
+    },
+    {
+      "configuration": "Method_C_RAG_openai_gpt-oss-20b",
+      "observation_id": "boliden_2025_occupational_safety_metric",
+      "recovered_to_correct": false,
+      "outcome_type": "technical_failure",
+      "diagnostic_category": "api_quota_or_empty_completion",
+      "actual_source_meaning": null,
+      "evidence_reference": "Unrecovered empty completion (JSON parse failure) in both evaluation_results.json and evaluation_results_recovered.json.",
+      "notes": "Remains unrecovered after TPD quota limit."
+    },
+    {
+      "configuration": "Method_C_RAG_openai_gpt-oss-120b",
+      "observation_id": "sandvik_2025_renewable_electricity_share",
+      "recovered_to_correct": false,
+      "outcome_type": "abstention",
+      "diagnostic_category": "abstention_on_disclosed_value",
+      "actual_source_meaning": null,
+      "evidence_reference": "sandvik_annual_report_2025.pdf, idx 70 (p. 70): 'Share of renewable sources in total energy consumption, %: 14.9' retrieved and cited at idx 70.",
+      "notes": "Correct page retrieved, yet model returned null (likely prompted for renewable_electricity_share rather than total energy renewable share)."
+    },
+    {
+      "configuration": "Method_C_RAG_openai_gpt-oss-120b",
+      "observation_id": "sandvik_2025_occupational_safety_metric",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "metric_subtype_mixup",
+      "actual_source_meaning": "2025 Total LTIFR (0.9) instead of 2025 Total TRIFR (2.3) in ESRS S1-14 table.",
+      "evidence_reference": "sandvik_annual_report_2025.pdf, idx 90 (p. 89): 'TRIFR: 2.3 | LTIFR: 0.9'.",
+      "notes": "Falsely marked evidence_status='supported'; page_correct=False only because gold used narrative idx 88 instead of table idx 90."
+    },
+    {
+      "configuration": "Method_C_RAG_openai_gpt-oss-120b",
+      "observation_id": "epiroc_2025_scope_2_ghg_emissions",
+      "recovered_to_correct": false,
+      "outcome_type": "incorrect_extraction",
+      "diagnostic_category": "base_year_confusion",
+      "actual_source_meaning": "2019 base-year market-based Scope 2 GHG emissions (56 ktCO2e) instead of 2025 (23).",
+      "evidence_reference": "epiroc_annual_and_sustainability_report_2025.pdf, idx 105 (p. 105).",
+      "notes": "Evidence checker matched 'natural gas 56' on idx 105 and marked 'ambiguous'."
+    },
+    {
+      "configuration": "Method_C_RAG_openai_gpt-oss-120b",
+      "observation_id": "epiroc_2025_renewable_electricity_share",
+      "recovered_to_correct": false,
+      "outcome_type": "abstention",
+      "diagnostic_category": "abstention_on_disclosed_value",
+      "actual_source_meaning": null,
+      "evidence_reference": "epiroc_annual_and_sustainability_report_2025.pdf, idx 105 (p. 104): 'Share of renewable sources in total energy consumption (%): 36' retrieved and cited at idx 105.",
+      "notes": "Previously omitted from README/report/audit_report error taxonomy. Correct page retrieved, yet model returned null."
+    },
+    {
+      "configuration": "Method_C_RAG_openai_gpt-oss-120b",
+      "observation_id": "alleima_2025_renewable_electricity_share",
+      "recovered_to_correct": false,
+      "outcome_type": "abstention",
+      "diagnostic_category": "abstention_on_derived_value",
+      "actual_source_meaning": null,
+      "evidence_reference": "alleima_annual_report_2025.pdf, idx 109 (p. 108): 17.7% not printed; raw MWh totals 180,224 and 1,016,096 disclosed.",
+      "notes": "Correct abstention under Rule 1 (no printed percentage)."
+    },
+    {
+      "configuration": "Method_C_RAG_openai_gpt-oss-120b",
+      "observation_id": "boliden_2025_total_energy_consumption",
+      "recovered_to_correct": true,
+      "outcome_type": "technical_failure",
+      "diagnostic_category": "api_quota_or_empty_completion",
+      "actual_source_meaning": null,
+      "evidence_reference": "Initial run failed with JSON parse failure (empty completion); recovered to 6,157,764 (idx 79) in rerun_15_results.json.",
+      "notes": "Recovered in evaluation_results_recovered.json."
+    },
+    {
+      "configuration": "Method_C_RAG_openai_gpt-oss-120b",
+      "observation_id": "boliden_2025_renewable_electricity_share",
+      "recovered_to_correct": true,
+      "outcome_type": "technical_failure",
+      "diagnostic_category": "api_quota_or_empty_completion",
+      "actual_source_meaning": null,
+      "evidence_reference": "Initial run failed with JSON parse failure (empty completion); recovered to 19 (idx 79) in rerun_15_results.json.",
+      "notes": "Recovered in evaluation_results_recovered.json."
+    },
+    {
+      "configuration": "Method_C_RAG_openai_gpt-oss-120b",
+      "observation_id": "boliden_2025_net_zero_target_year",
+      "recovered_to_correct": true,
+      "outcome_type": "technical_failure",
+      "diagnostic_category": "api_quota_or_empty_completion",
+      "actual_source_meaning": null,
+      "evidence_reference": "Initial run failed with JSON parse failure (empty completion); recovered to 2050 (idx 77) in rerun_15_results.json.",
+      "notes": "Recovered in evaluation_results_recovered.json."
+    },
+    {
+      "configuration": "Method_C_RAG_openai_gpt-oss-120b",
+      "observation_id": "boliden_2025_sbti_target_status",
+      "recovered_to_correct": true,
+      "outcome_type": "technical_failure",
+      "diagnostic_category": "api_quota_or_empty_completion",
+      "actual_source_meaning": null,
+      "evidence_reference": "Initial run failed with JSON parse failure (empty completion); recovered to 'validated' (idx 77) in rerun_15_results.json.",
+      "notes": "Recovered in evaluation_results_recovered.json."
+    },
+    {
+      "configuration": "Method_C_RAG_openai_gpt-oss-120b",
+      "observation_id": "boliden_2025_occupational_safety_metric",
+      "recovered_to_correct": false,
+      "outcome_type": "technical_failure",
+      "diagnostic_category": "api_quota_or_empty_completion",
+      "actual_source_meaning": null,
+      "evidence_reference": "Unrecovered empty completion (JSON parse failure) in both evaluation_results.json and evaluation_results_recovered.json.",
+      "notes": "Sole remaining unrecovered call in RAG 120B."
+    }
+  ]
+}

@@ -22,7 +22,7 @@ To resolve prior conflicting statements and eliminate reliance on self-referenti
     Base year 2021: 824,756 | 2024: 1,428,681 | 2025: 1,853,894
   Scope 1 GHG emissions (2025): 685,577
   ```
-- **Finding:** In Boliden's report, **`1,853,894` is market-based Scope 2** for FY2025. **`260,161` is location-based Scope 2**. The number "1,842,670" mentioned in earlier notes was an agent hallucination; it does not exist anywhere in Boliden's report.
+- **Finding:** In Boliden's report, **`1,853,894` is market-based Scope 2** for FY2025. **`260,161` is location-based Scope 2**. *(Historical note: an earlier unverified draft note citing `1,842,670` was checked against the full PDF and confirmed not to appear anywhere in Boliden's report.)*
 - **Why is Market-Based 7x Location-Based and Higher than Scope 1?**
   Confirmed on pages 79 and 81 of Boliden's report: Boliden operates electricity-intensive smelters (Odda, Rönnskär, Kokkola). In 2025, only ~14% of purchased electricity was covered by Guarantees of Origin. Under the GHG Protocol market-based method, the remaining ~86% of unspecified electricity must use national **residual mix emission factors**, which are substantially higher than average grid factors. Under the location-based method, grid average emission factors are used without residual mix penalties.
 - **Error Analysis:** In Method B, `gpt-oss-120b` extracted `824,756`—this was an extraction of Boliden's **2021 base-year value** instead of the 2025 reporting-year figure.
@@ -36,7 +36,7 @@ To resolve prior conflicting statements and eliminate reliance on self-referenti
     2025: 63 | 2024: 61
   ```
   - **Finding:** Alleima explicitly reports market-based Scope 2 as **`8` thousand ton CO2eq** (gold: 8,000 tCO2e) and location-based as **`63` thousand ton CO2eq** (63,000 tCO2e).
-  - **Clarification on "76":** The figure "76" mentioned in earlier conversation rounds does not appear anywhere in Alleima's emissions disclosures. It appeared on page 55 in executive remuneration (76,000 / 760,000 SEK).
+  - **Clarification on "76":** The figure `76` noted in an early draft check does not appear in Alleima's emissions disclosures (it refers to executive remuneration on PDF index 55).
 - **Alleima Renewable Share (Page 109, Printed Page 108, Table E1-5):**
   ```text
   Energy consumption and mix (E1-5) [MWh]
@@ -125,10 +125,10 @@ Analyzing the examined Direct-120B and RAG-120B errors confirms that values were
 3. **Metric Sub-Type Mix-ups:**
    - *Occurrence:* Sandvik safety extracted as LTIFR `0.9` instead of TRIFR `2.3` (RAG-120B).
    - *Significance:* Both metrics appear in adjacent columns within ESRS S1 health and safety tables; models can confuse injury severity definitions without explicit metric schemas.
-4. **Abstained on a Disclosed Value:**
-   - *Occurrence:* Sandvik renewable energy share returned `null` despite `14.9%` being printed in the report text on page 71 (Direct-120B, RAG-120B).
-   - *Significance:* Represents an extraction omission on a disclosed non-financial metric.
-4. **API Token Headroom & Rate Limits:**
+4. **Abstained on Disclosed Values:**
+   - *Occurrence:* Sandvik renewable energy share returned `null` despite `14.9%` being printed on PDF index 70 / printed p. 70 (Direct-120B, RAG-120B); Epiroc renewable energy share returned `null` despite `36%` being printed on PDF index 105 / printed p. 104 (RAG-20B, RAG-120B).
+   - *Significance:* Represents extraction omissions on explicitly disclosed non-financial metrics.
+5. **API Token Headroom & Rate Limits:**
    - *Occurrence:* Groq developer tier hit 200k daily token limits, causing empty responses on late-sequence calls. Models generating 150–860 reasoning tokens exhausted headroom when context windows were large.
 
 ---
@@ -144,7 +144,7 @@ Analyzing the examined Direct-120B and RAG-120B errors confirms that values were
 | **Method B: Direct (`gpt-oss-20b`)** | 32 | 32 | 0 (0.0%) | **75.0%** (24/32) [57.9%, 86.8%] | 100.0%* (32/32) | 100.0% (32/32) | 3.1%* (1/32) | $0.0130 | $0.0005 |
 | **Method B: Direct (`gpt-oss-120b`)** | 32 | 31 | 0 (0.0%) | **81.2%** (26/32) [64.7%, 91.1%] | 96.9%* (31/32) | 96.9% (31/32) | 6.5%* (2/31) | $0.0255 | $0.0010 |
 | **Method C: RAG (`gpt-oss-20b`)** | 32 | 20 | 10 (31.2%) | **50.0%** (16/32) [33.6%, 66.4%] | 53.1% (17/32) | 62.5% (20/32) | 5.0% (1/20) | $0.0090 | $0.0006 |
-| **Method C: RAG (`gpt-oss-120b`)** | 32 | 24 | 5 (15.6%) | **68.8%** (22/32) [51.4%, 82.1%] | 71.9% (23/32) | 75.0% (24/32) | **0.0%** (0/24) | $0.0212 | $0.0010 |
+| **Method C: RAG (`gpt-oss-120b`)** | 32 | 24 | 5 (15.6%) | **68.8%** (22/32) [51.4%, 82.0%] | 71.9% (23/32) | 75.0% (24/32) | **0.0%** (0/24) | $0.0212 | $0.0010 |
 
 *\*Method B page accuracy and unsupported rate reflect pre-sliced 3-page windowing and post-hoc checker tolerance. They are not cross-method comparable with Method C's whole-document retrieval.*
 
@@ -162,15 +162,11 @@ Analyzing the examined Direct-120B and RAG-120B errors confirms that values were
 | **Method C: RAG (`gpt-oss-120b`)** | 32 | 28 | 1 (3.1%) | **81.2%** (26/32) [64.7%, 91.1%] | 84.4% (27/32) | 87.5% (28/32) | **0.0%** (0/28) | $0.0243 | $0.0009 |
 
 - **Paired Bootstrap Resampling ($B=1,000$, seed 42):**
-  - Direct 120B vs. Rule-Based: Δ = +53.1 pp (95% CI: +37.5 to +71.9 pp). Statistically significant.
-  - Direct 120B vs. RAG 120B (Recovered): Both methods achieved the same observed accuracy on this benchmark (26/32, 81.25%). The paired bootstrap confidence interval for their accuracy difference included zero (Δ = 0.0 pp, 95% CI: −15.6 to +15.6 pp); this small experiment did not establish a clear difference between the methods.
+  - Direct 120B vs. Rule-Based: Mean Δ = +53.3 pp (95% CI: +37.5 to +71.9 pp). Statistically significant.
+  - RAG 120B vs. Direct 120B (Recovered): Both methods achieved the same observed accuracy on this benchmark (26/32, 81.25%; observed Δ = 0.0 pp, bootstrap mean Δ = −0.27 pp, 95% CI: −15.6 to +15.6 pp); this small experiment neither establishes a difference nor proves statistical equivalence between the methods.
 
 ---
 
-## 6. Recommended Defensible CV Bullets
+## 6. Cross-Reference to Retrospective Audit
 
-**Sustainability KPI Extraction Benchmark | Python, LLMs, RAG, Statistical Evaluation**
-
-- Benchmarked rule-based, direct-LLM and retrieval-augmented extraction of eight sustainability KPIs from four FY2025 industrial reports (761 pages), using a hashed, frozen evaluation set.
-- Evaluated `gpt-oss-20b` and `gpt-oss-120b` on 32 labelled observations: Direct-120B and RAG-120B both reached 81% observed accuracy (95% CI 65–91%) at about $0.001 per correct KPI; the paired bootstrap confidence interval for their difference included zero, establishing no clear difference on this sample.
-- Analysed errors, finding base-year vs reporting-year confusion was the largest category, ahead of metric-definition and safety-metric subtype mix-ups.
+For a complete, script-verified breakdown across all five configurations—including pooled lexical-support vs. value-correctness rates, `detect_printed_page_number()` folio-parsing diagnostics, and full company-by-KPI availability and comparability tables—see [`docs/data_quality_and_comparability.md`](docs/data_quality_and_comparability.md) and [`scripts/audit_summary.py`](scripts/audit_summary.py).
